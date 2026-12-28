@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Center Cooling — Mehmet Bacaksizlar</title>
+  <title>Data Center Cooling and Power — Mehmet Bacaksizlar</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body class="subpage project-detail">
@@ -11,11 +11,11 @@
     <a href="../index.html" class="name">Mehmet Bacaksizlar</a>
     <div class="location">Berkeley, CA</div>
     <a href="../index.html" class="back" aria-label="Back to home">←</a>
-    <a class="header-emblem-link" href="../index.html" aria-label="Back to home"><img class="header-emblem" src="../data-centers-project-image.png" alt="Data Center Cooling schematic" /></a>
+    <a class="header-emblem-link" href="../index.html" aria-label="Back to home"><img class="header-emblem" src="../data-centers-project-image.png" alt="Data Center Cooling and Power schematic" /></a>
   </header>
 
   <main class="project-page">
-    <h1 class="project-title">Data Center Cooling</h1>
+    <h1 class="project-title">Data Center Cooling and Power</h1>
     <figure class="project-hero">
       <img src="../dc-cold-plate.jpg" alt="Ansys Fluent temperature contours through the channels of a liquid-cooled copper cold plate, from 300 K at the inlet to about 337 K over the chip" />
     </figure>
@@ -29,14 +29,15 @@
         power, I believe how well that chain works increasingly sets how much computing a
         building can hold. This page collects my projects from ME 292E, Next-Generation
         Data Centers and Energy Management Systems, a graduate course at Berkeley in Fall
-        2026, where each project models one link of that chain.
+        2026: four that each model one link of that chain, and a final one, on a question
+        of my own, about the power system that feeds it.
       </p>
       <p>
         Each project was individual work, built in industry software: Cadence Reality DC
         Design for the server halls and the coolant networks, and Ansys Fluent for the cold
-        plate. They are course models, built to the conditions each project set, rather
-        than designs for a real facility. Below I've split them into three parts: the air
-        side, the liquid side, and the loop that ties them together.
+        plate, with the final project's cost model written in Python. They are course models
+        rather than designs for a real facility. Below I've split them into four parts: the
+        air side, the liquid side, the loop that ties them together, and the power side.
       </p>
 
       <h2 class="project-subhead">Part 1: The Air Side</h2>
@@ -96,7 +97,42 @@
         cabinets at 20 kW each with the glycol loop from the first project, with row-level
         coolant distribution units designed to carry 80% of the heat away as liquid and air
         conditioning units handling the rest, so that both heat paths share one network.
-        The coupled model solved to full convergence at 1.25 million cells.
+        The coupled model solved to full convergence at 1.25 million cells, with 571.8 kW
+        (74%) leaving through the liquid path and 201.8 kW (26%) through the air. Once the
+        heat added by the fans and the power distribution units is taken out, the split
+        comes to 81% and 19%, consistent with the 80% the liquid side was set to capture.
+      </p>
+
+      <h2 class="project-subhead">Part 4: The Power Side</h2>
+      <p>
+        The final project was open, and I chose the backup power of a trading data center.
+        These halls use 2N redundancy, i.e., two separate UPS systems that can each carry
+        every server alone, hence in normal operation each one runs at half load or less.
+        Every UPS module loses a fixed amount of power just for being switched on, so the
+        question was which modules to buy, and how many to keep running at each load level,
+        for the lowest cost over 10 years without giving up the redundancy.
+      </p>
+      <p>
+        I modeled a 240 kW slice of a 1,200-rack hall, based on the Hong Kong exchange's
+        published hosting specifications, and compared eleven UPS modules, six real ones
+        and five blended from their neighbors in size, by searching all 968 possible
+        designs in Python. With prices estimated from two published listings and assumed
+        brand factors, the cheapest design was five Eaton 50 kW modules per side with the
+        unneeded ones switched off, at HK$48.6 million for the whole hall. What to buy
+        mattered about ten times more than how to run it: choosing the 50 kW Eaton modules
+        over the 20 kW ones saved HK$17.4 million, while switching modules off saved
+        HK$1.65 million.
+      </p>
+      <figure class="inline-figure figure-block">
+        <img src="../dc-ups-cost.png" alt="Stacked bar chart of the 10-year cost per 240 kW slice for eleven UPS modules, split into purchase, energy, and maintenance, from HK$1.62 million for the Eaton 50 kW module to HK$2.94 million for the APC 16 kW module" />
+        <figcaption>The 10-year cost of each UPS module for one 240 kW slice of the hall, with the same module on both sides.</figcaption>
+      </figure>
+      <p>
+        I also wrote a genetic algorithm to test whether the best design could be found
+        without scoring every option, and it found it in 17 of 20 runs. Finally, I built the
+        winning design in Reality DC and cut one of the two UPS systems. With the software's
+        default 90% efficient power distribution units the design failed, since their losses
+        pushed the remaining UPS past its rating, and at 98% it carried the full hall.
       </p>
 
       <h2 class="project-subhead">Source Material</h2>

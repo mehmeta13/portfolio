@@ -32,9 +32,9 @@
         every result against the uncertainty of the data itself.
       </p>
       <p>
-        I took it in Fall 2026, and this page covers its first two projects: the first on
-        neural networks, which I did on my own, and the second on genetic algorithms, done
-        in a team of three.
+        I took it in Fall 2026, and this page covers its four projects. The first, on neural
+        networks, and the last, on solar panels, I did on my own, and the two in between, on
+        genetic algorithms and physics-informed networks, were done in teams of three.
       </p>
 
       <h2 class="project-subhead">Part 1: Neural Networks</h2>
@@ -87,6 +87,46 @@
         relation, predicting the wall superheat instead of the heat flux, and over six runs
         the best reached an error of 0.00893, with constants that differed by 1.8% to 16.4%
         from the ones implied by the forward fit.
+      </p>
+
+      <h2 class="project-subhead">Part 3: Physics-Informed Networks</h2>
+      <p>
+        The third project changed what a network is rewarded for. My teammates compared
+        custom loss functions on solar panel data and trained a network to satisfy the heat
+        equation inside a plate, and my part was laminar flow through a 3 by 5 mm channel.
+      </p>
+      <p>
+        I trained the channel network at two pressure gradients, one double the other. The
+        first run looked right, with a peak velocity of 79.5 mm/s, but the second came out
+        at 80.3 mm/s, where doubling the pressure gradient should double the velocity. The
+        cause was in the supplied training code, which never switched from its list of
+        target velocities to the flow equation, so the network had only been copying the
+        targets. One plausible plot would have hidden that, and changing a single input with
+        a known effect exposed it.
+      </p>
+
+      <h2 class="project-subhead">Part 4: Solar Panels and Control</h2>
+      <p>
+        The last project went from predicting a system to deciding how to run it. The first
+        network learned the voltage and power of a single solar panel from the air
+        temperature, the sunlight, and the load resistance over 54 data points, with a mean
+        absolute error, relative to the median, of 0.029 on the training points and 0.035 on
+        the held-out ones. A second design with one more layer did no better, at 0.033 and
+        0.045.
+      </p>
+      <figure class="inline-figure figure-block" style="max-width: 420px;">
+        <img src="../ml-solar-surface.png" alt="3D surface of predicted solar panel power at 20 °C, rising with solar flux and falling with load resistance to a peak of about 220 W" />
+        <figcaption>Predicted power of a single panel at 20 °C, over solar flux and load resistance.</figcaption>
+      </figure>
+      <p>
+        The second half took four panels that can be wired in parallel, in series, or two by
+        two, and asked whether a network could choose the wiring that gives the most power.
+        I trained one network to predict the power of each wiring, with an error of 0.106 in
+        training and 0.378 on held-out points, and another to pick the best wiring directly,
+        which got all 30 training points and 8 of 10 held-out points right. Over nine
+        operating conditions the two agreed on seven, and both disagreements sat close to
+        where the best wiring changes over, hence my conclusion was that the classifier can
+        set the switches away from those points but not near them.
       </p>
 
       <h2 class="project-subhead">Source Material</h2>
